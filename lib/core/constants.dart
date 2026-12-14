@@ -1,6 +1,18 @@
 /// The app's name.
 const String kAppName = 'Nyrna';
 
+/// The GitHub repository (owner/name) that releases and update checks use.
+const String kGitHubRepo = 'indeed-a-genius/nyrna';
+
+/// Web page of the repository.
+const String kGitHubRepoUrl = 'https://github.com/$kGitHubRepo';
+
+/// Where new versions are downloaded from.
+const String kReleasesUrl = '$kGitHubRepoUrl/releases';
+
+/// GitHub API endpoint listing the repository's releases.
+const String kReleasesApiUrl = 'https://api.github.com/repos/$kGitHubRepo/releases';
+
 const String kDonateUrl = 'https://merritt.codes/support/';
 
 /// The app's package name in the Microsoft Store.

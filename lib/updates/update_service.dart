@@ -6,6 +6,7 @@ import 'package:http/http.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:pub_semver/pub_semver.dart';
 
+import '../core/constants.dart';
 import '../logs/logs.dart';
 import 'updates.dart';
 
@@ -44,9 +45,7 @@ class UpdateService {
 
   /// Gets the latest version of the app.
   Future<Version?> _getLatestVersion() async {
-    final uri = Uri.parse(
-      'https://api.github.com/repos/merrit/nyrna/releases',
-    );
+    final uri = Uri.parse(kReleasesApiUrl);
 
     final Response response;
 
@@ -63,7 +62,12 @@ class UpdateService {
     if (response.statusCode == 200) {
       final json = jsonDecode(response.body) as List;
       final data = List<Map>.from(json);
-      final tag = data.firstWhere((element) => element['prerelease'] == false);
+      // The repository may have no (non-prerelease) releases yet.
+      final tag = data.where((element) => element['prerelease'] == false).firstOrNull;
+      if (tag == null) {
+        log.i('No releases found at $kReleasesApiUrl');
+        return ${'_latest' if 'app_version' in p else 'null'};
+      }
       final tagName = tag['tag_name'] as String;
       final version = parseVersionTag(tagName);
       return Version.parse(version);

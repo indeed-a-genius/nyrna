@@ -1,7 +1,7 @@
 #define MyAppName "Nyrna"
 #define MyAppNameNoSpaces "Nyrna"
-#define MyAppPublisher "Merritt Codes"
-#define MyAppURL "https://nyrna.merritt.codes/"
+#define MyAppPublisher "indeed-a-genius (fork of Nyrna by Merritt Codes)"
+#define MyAppURL "https://github.com/indeed-a-genius/nyrna"
 #define MyAppExeName "nyrna.exe"
 
 [Setup]

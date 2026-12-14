@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../app/app.dart';
 import '../../apps_list/apps_list.dart';
+import '../../core/constants.dart';
 import '../../localization/app_localizations.dart';
 
 class AboutSection extends StatelessWidget {
@@ -41,9 +42,7 @@ class AboutSection extends StatelessWidget {
           title: Text(
             AppLocalizations.of(context)!.repository,
           ),
-          onTap: () => AppCubit.instance.launchURL(
-            'https://github.com/Merrit/nyrna',
-          ),
+          onTap: () => AppCubit.instance.launchURL(kGitHubRepoUrl),
         ),
       ],
     );

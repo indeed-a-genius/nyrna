@@ -7,6 +7,7 @@ import 'package:flutter_typeahead/flutter_typeahead.dart';
 import '../../../settings/cubit/settings_cubit.dart';
 import '../../../settings/settings_page.dart';
 import '../../app/app.dart';
+import '../../core/constants.dart';
 import '../../localization/app_localizations.dart';
 import '../../logs/logs.dart';
 import '../../native_platform/native_platform.dart';
@@ -59,7 +60,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     final state = appsListCubit.state;
     final currentVersion = state.runningVersion;
     final latestVersion = state.updateVersion;
-    const url = 'https://nyrna.merritt.codes/download';
+    const url = kReleasesUrl;
     final message =
         'An update for Nyrna is available!\n\n'
         'Current version: $currentVersion\n'
