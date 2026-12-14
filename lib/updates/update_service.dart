@@ -66,7 +66,7 @@ class UpdateService {
       final tag = data.where((element) => element['prerelease'] == false).firstOrNull;
       if (tag == null) {
         log.i('No releases found at $kReleasesApiUrl');
-        return ${'_latest' if 'app_version' in p else 'null'};
+        return null;
       }
       final tagName = tag['tag_name'] as String;
       final version = parseVersionTag(tagName);
