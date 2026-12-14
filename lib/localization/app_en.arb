@@ -1,5 +1,23 @@
 {
   "@@locale": "en",
+  "autoSuspendDelay": "Auto-suspend delay",
+  "@autoSuspendDelay": {
+    "description": "Title of the setting for how long a marked app must be unfocused before it is auto-suspended"
+  },
+  "autoSuspendDelayDescription": "How long an app marked for auto-suspend must be minimized or unfocused before it is suspended",
+  "@autoSuspendDelayDescription": {
+    "description": "Description of the auto-suspend delay setting"
+  },
+  "autoSuspendDelayAmount": "{seconds} seconds",
+  "@autoSuspendDelayAmount": {
+    "description": "The auto-suspend delay, in seconds",
+    "placeholders": {
+      "seconds": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
   "autoSuspendButtonTooltipAdd": "Auto-suspend when minimized or unfocused",
   "@autoSuspendButtonTooltipAdd": {
     "description": "Tooltip for the button that marks an app to be suspended automatically when its window is minimized or loses focus"

@@ -50,7 +50,7 @@ AutoSuspendWatcher buildWatcher({Duration gracePeriod = Duration.zero}) {
     // Long interval so the real timer never fires during a test; we drive
     // the watcher by calling tick() directly.
     pollInterval: const Duration(hours: 1),
-    gracePeriod: gracePeriod,
+    gracePeriod: () => gracePeriod,
     now: () => now,
     onProcessStatusChanged: () async => notifications++,
   );
@@ -216,6 +216,33 @@ void main() {
     await watcher.tick();
 
     verifyNever(processRepository.suspend(any));
+  });
+
+  test('uses the current delay when it changes while running', () async {
+    var delay = const Duration(seconds: 10);
+    await watcher.dispose();
+    watcher = AutoSuspendWatcher(
+      nativePlatform: nativePlatform,
+      processRepository: processRepository,
+      storage: storage,
+      pollInterval: const Duration(hours: 1),
+      gracePeriod: () => delay,
+      now: () => now,
+    );
+    await watcher.initialize();
+
+    focused = gameWindow;
+    await watcher.tick();
+    focused = browserWindow;
+    await watcher.tick();
+    now = now.add(const Duration(seconds: 3));
+    await watcher.tick();
+    verifyNever(processRepository.suspend(any));
+
+    // User lowers the delay in settings.
+    delay = const Duration(seconds: 3);
+    await watcher.tick();
+    verify(processRepository.suspend(gameWindow.process.pid)).called(1);
   });
 
   test('does not touch apps that are not marked', () async {

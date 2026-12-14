@@ -102,6 +102,24 @@ abstract class AppLocalizations {
     Locale('zh'),
   ];
 
+  /// Title of the setting for how long a marked app must be unfocused before it is auto-suspended
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-suspend delay'**
+  String get autoSuspendDelay;
+
+  /// Description of the auto-suspend delay setting
+  ///
+  /// In en, this message translates to:
+  /// **'How long an app marked for auto-suspend must be minimized or unfocused before it is suspended'**
+  String get autoSuspendDelayDescription;
+
+  /// The auto-suspend delay, in seconds
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} seconds'**
+  String autoSuspendDelayAmount(int seconds);
+
   /// Tooltip for the button that marks an app to be suspended automatically when its window is minimized or loses focus
   ///
   /// In en, this message translates to:

@@ -102,6 +102,7 @@ void main() {
       expect(state.closeToTray, false);
       expect(state.hotKey.physicalKey, PhysicalKeyboardKey.pause);
       expect(state.refreshInterval, 5);
+      expect(state.autoSuspendDelay, 2);
       expect(state.showHiddenWindows, false);
       expect(state.startHiddenInTray, false);
     });
@@ -128,6 +129,23 @@ void main() {
           value: newInterval,
         ),
       ).called(1);
+    });
+
+    test('setAutoSuspendDelay works', () async {
+      expect(state.autoSuspendDelay, 2);
+      await cubit.setAutoSuspendDelay(10);
+      expect(state.autoSuspendDelay, 10);
+      verify(storage.saveValue(key: 'autoSuspendDelay', value: 10)).called(1);
+
+      // 0 is allowed: suspend at the next check.
+      await cubit.setAutoSuspendDelay(0);
+      expect(state.autoSuspendDelay, 0);
+    });
+
+    test('setAutoSuspendDelay ignores negative values', () async {
+      await cubit.setAutoSuspendDelay(-1);
+      expect(state.autoSuspendDelay, 2);
+      verifyNever(storage.saveValue(key: 'autoSuspendDelay', value: anyNamed('value')));
     });
 
     test('updating autoRefresh works', () async {
@@ -258,6 +276,16 @@ void main() {
           storage: storage,
         );
         expect(state.refreshInterval, 30);
+      });
+
+      test('autoSuspendDelay is loaded', () async {
+        when(storage.getValue('autoSuspendDelay')).thenAnswer((_) async => 15);
+        cubit = await SettingsCubit.init(
+          autostartService: autostartService,
+          hotkeyService: hotkeyService,
+          storage: storage,
+        );
+        expect(state.autoSuspendDelay, 15);
       });
 
       test('showHiddenWindows is loaded', () async {

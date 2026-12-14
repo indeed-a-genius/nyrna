@@ -9,6 +9,18 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
+  String get autoSuspendDelay => '自动挂起延迟';
+
+  @override
+  String get autoSuspendDelayDescription =>
+      '标记为自动挂起的应用在最小化或失去焦点多长时间后被挂起';
+
+  @override
+  String autoSuspendDelayAmount(int seconds) {
+    return '$seconds 秒';
+  }
+
+  @override
   String get autoSuspendButtonTooltipAdd => '最小化或失去焦点时自动挂起';
 
   @override

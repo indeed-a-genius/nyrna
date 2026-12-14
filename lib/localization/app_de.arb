@@ -1,5 +1,8 @@
 {
   "@@locale": "de",
+  "autoSuspendDelay": "Verzögerung für automatisches Anhalten",
+  "autoSuspendDelayDescription": "Wie lange eine zum automatischen Anhalten markierte App minimiert oder nicht im Fokus sein muss, bevor sie angehalten wird",
+  "autoSuspendDelayAmount": "{seconds} Sekunden",
   "autoSuspendButtonTooltipAdd": "Automatisch anhalten, wenn minimiert oder nicht im Fokus",
   "autoSuspendButtonTooltipRemove": "Nicht mehr automatisch anhalten",
   "cancel": "Abbrechen",

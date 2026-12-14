@@ -1,5 +1,8 @@
 {
   "@@locale": "zh",
+  "autoSuspendDelay": "自动挂起延迟",
+  "autoSuspendDelayDescription": "标记为自动挂起的应用在最小化或失去焦点多长时间后被挂起",
+  "autoSuspendDelayAmount": "{seconds} 秒",
   "autoSuspendButtonTooltipAdd": "最小化或失去焦点时自动挂起",
   "autoSuspendButtonTooltipRemove": "停止自动挂起",
   "cancel": "取消",

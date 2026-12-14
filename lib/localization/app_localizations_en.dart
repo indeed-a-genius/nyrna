@@ -9,6 +9,18 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get autoSuspendDelay => 'Auto-suspend delay';
+
+  @override
+  String get autoSuspendDelayDescription =>
+      'How long an app marked for auto-suspend must be minimized or unfocused before it is suspended';
+
+  @override
+  String autoSuspendDelayAmount(int seconds) {
+    return '$seconds seconds';
+  }
+
+  @override
   String get autoSuspendButtonTooltipAdd => 'Auto-suspend when minimized or unfocused';
 
   @override

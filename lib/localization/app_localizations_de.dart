@@ -9,6 +9,18 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String get autoSuspendDelay => 'Verzögerung für automatisches Anhalten';
+
+  @override
+  String get autoSuspendDelayDescription =>
+      'Wie lange eine zum automatischen Anhalten markierte App minimiert oder nicht im Fokus sein muss, bevor sie angehalten wird';
+
+  @override
+  String autoSuspendDelayAmount(int seconds) {
+    return '$seconds Sekunden';
+  }
+
+  @override
   String get autoSuspendButtonTooltipAdd =>
       'Automatisch anhalten, wenn minimiert oder nicht im Fokus';
 

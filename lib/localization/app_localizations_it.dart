@@ -9,6 +9,18 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
+  String get autoSuspendDelay => 'Ritardo sospensione automatica';
+
+  @override
+  String get autoSuspendDelayDescription =>
+      'Per quanto tempo un\'app contrassegnata per la sospensione automatica deve essere ridotta a icona o non in primo piano prima di essere sospesa';
+
+  @override
+  String autoSuspendDelayAmount(int seconds) {
+    return '$seconds secondi';
+  }
+
+  @override
   String get autoSuspendButtonTooltipAdd =>
       'Sospendi automaticamente se ridotta a icona o non in primo piano';
 

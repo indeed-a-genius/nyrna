@@ -77,6 +77,7 @@ class BehaviourSection extends StatelessWidget {
           },
         ),
         minimizeAndRestoreTile,
+        const _AutoSuspendDelayTile(),
         const _PinSuspendedWindowsTile(),
         const ShowHiddenTile(),
       ],
@@ -95,6 +96,42 @@ class BehaviourSection extends StatelessWidget {
     final newInterval = int.tryParse(result);
     if (newInterval == null) return;
     await settingsCubit.setRefreshInterval(newInterval);
+  }
+}
+
+/// How long an app marked for auto-suspend must be minimized or unfocused
+/// before it is suspended.
+class _AutoSuspendDelayTile extends StatelessWidget {
+  const _AutoSuspendDelayTile();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<SettingsCubit, SettingsState>(
+      builder: (context, state) {
+        return ListTile(
+          leading: const Icon(Icons.bedtime_outlined),
+          title: Text(AppLocalizations.of(context)!.autoSuspendDelay),
+          subtitle: Text(AppLocalizations.of(context)!.autoSuspendDelayDescription),
+          trailing: Text(
+            AppLocalizations.of(context)!.autoSuspendDelayAmount(state.autoSuspendDelay),
+          ),
+          onTap: () => _showDialog(context),
+        );
+      },
+    );
+  }
+
+  Future<void> _showDialog(BuildContext context) async {
+    final result = await showInputDialog(
+      context: context,
+      type: InputDialogs.onlyInt,
+      title: AppLocalizations.of(context)!.autoSuspendDelay,
+      initialValue: settingsCubit.state.autoSuspendDelay.toString(),
+    );
+    if (result == null) return;
+    final seconds = int.tryParse(result);
+    if (seconds == null) return;
+    await settingsCubit.setAutoSuspendDelay(seconds);
   }
 }
 

@@ -19,8 +19,9 @@ import '../storage/storage_repository.dart';
 ///
 /// Focus is detected by polling the active window every [pollInterval]. A
 /// process is only suspended after its window has been out of focus for at
-/// least [gracePeriod], so quickly cycling through windows with alt-tab does
-/// not freeze everything that is passed over.
+/// least the grace period (the "Auto-suspend delay" setting), so quickly
+/// cycling through windows with alt-tab does not freeze everything that is
+/// passed over.
 class AutoSuspendWatcher {
   /// Storage key holding the list of executables marked for auto-suspend.
   static const String storageKey = 'autoSuspend';
@@ -35,8 +36,9 @@ class AutoSuspendWatcher {
   /// How often the active window is checked.
   final Duration pollInterval;
 
-  /// How long a window must stay unfocused before its process is suspended.
-  final Duration gracePeriod;
+  /// Returns how long a window must stay unfocused before its process is
+  /// suspended. Read on every check, so a changed setting applies right away.
+  final Duration Function() _gracePeriod;
 
   /// Called after the watcher suspended or resumed a process, so the UI can
   /// refresh.
@@ -49,12 +51,13 @@ class AutoSuspendWatcher {
     required ProcessRepository processRepository,
     required StorageRepository storage,
     this.pollInterval = defaultPollInterval,
-    this.gracePeriod = defaultGracePeriod,
+    Duration Function()? gracePeriod,
     this.onProcessStatusChanged,
     @visibleForTesting DateTime Function()? now,
   }) : _nativePlatform = nativePlatform,
        _processRepository = processRepository,
        _storage = storage,
+       _gracePeriod = gracePeriod ?? (() => defaultGracePeriod),
        _now = now ?? DateTime.now;
 
   final Set<String> _markedExecutables = {};
@@ -176,6 +179,7 @@ class AutoSuspendWatcher {
     }
 
     final now = _now();
+    final gracePeriod = _gracePeriod();
     for (final entry in _tracked.entries.toList()) {
       final pid = entry.key;
       if (pid == activePid) continue;

@@ -53,6 +53,7 @@ class SettingsCubit extends Cubit<SettingsState> {
 
     final bool autoStart = await storage.getValue('autoStart') ?? false;
     final bool autoRefresh = await storage.getValue('autoRefresh') ?? true;
+    final int autoSuspendDelay = await storage.getValue('autoSuspendDelay') ?? 2;
     final bool closeToTray = await storage.getValue('closeToTray') ?? false;
 
     HotKey hotkey;
@@ -78,6 +79,7 @@ class SettingsCubit extends Cubit<SettingsState> {
         appSpecificHotKeys: appSpecificHotKeys,
         autoStart: autoStart,
         autoRefresh: autoRefresh,
+        autoSuspendDelay: autoSuspendDelay,
         closeToTray: closeToTray,
         hotKey: hotkey,
         minimizeWindows: minimizeWindows,
@@ -121,6 +123,16 @@ class SettingsCubit extends Cubit<SettingsState> {
       await _storage.saveValue(key: 'refreshInterval', value: interval);
       emit(state.copyWith(refreshInterval: interval));
     }
+  }
+
+  /// Set how long, in seconds, an app marked for auto-suspend must be
+  /// minimized or unfocused before it is suspended. 0 suspends at the next
+  /// check (within about a second).
+  Future<void> setAutoSuspendDelay(int seconds) async {
+    if (seconds < 0) return;
+
+    await _storage.saveValue(key: 'autoSuspendDelay', value: seconds);
+    emit(state.copyWith(autoSuspendDelay: seconds));
   }
 
   Future<void> updateAutoRefresh(bool? enabled) async {

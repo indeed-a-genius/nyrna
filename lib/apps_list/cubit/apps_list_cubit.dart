@@ -57,6 +57,7 @@ class AppsListCubit extends Cubit<AppsListState> {
       nativePlatform: nativePlatform,
       processRepository: processRepository,
       storage: storage,
+      gracePeriod: () => Duration(seconds: _settingsCubit.state.autoSuspendDelay),
       onProcessStatusChanged: () async {
         if (!isClosed) await _fetchWindows();
       },

@@ -1,5 +1,8 @@
 {
   "@@locale": "it",
+  "autoSuspendDelay": "Ritardo sospensione automatica",
+  "autoSuspendDelayDescription": "Per quanto tempo un'app contrassegnata per la sospensione automatica deve essere ridotta a icona o non in primo piano prima di essere sospesa",
+  "autoSuspendDelayAmount": "{seconds} secondi",
   "autoSuspendButtonTooltipAdd": "Sospendi automaticamente se ridotta a icona o non in primo piano",
   "autoSuspendButtonTooltipRemove": "Interrompi la sospensione automatica",
   "cancel": "Cancella",

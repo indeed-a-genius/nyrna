@@ -14,6 +14,10 @@ abstract class SettingsState with _$SettingsState {
     /// Whether or not to automatically refresh the list of open windows.
     required bool autoRefresh,
 
+    /// How long, in seconds, an app marked for auto-suspend must be minimized
+    /// or unfocused before it is suspended.
+    @Default(2) int autoSuspendDelay,
+
     /// Whether the app should continue running in the tray when closed.
     required bool closeToTray,
 
@@ -41,6 +45,7 @@ abstract class SettingsState with _$SettingsState {
     appSpecificHotKeys: [],
     autoStart: false,
     autoRefresh: true,
+    autoSuspendDelay: 2,
     closeToTray: false,
     hotKey: defaultHotkey,
     minimizeWindows: true,
